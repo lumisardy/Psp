@@ -7,6 +7,10 @@ public class Main {
 
         lector[] lectores = new lector[MAX_CLIENTES ];
         biblioteca biblioteca = new biblioteca();
+        bibliotecario bibliotecario = new bibliotecario(biblioteca, MAX_CLIENTES);
+        bibliotecario.start();
+
+
         for (int i = 0; i < MAX_CLIENTES; i++) {
             lectores[i] = new lector(i +1, biblioteca);
             lectores[i].start();
@@ -25,6 +29,12 @@ public class Main {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
+        }
+
+        try {
+            bibliotecario.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
 
     }
