@@ -3,7 +3,7 @@ import java.util.concurrent.Semaphore;
 
 public class biblioteca {
  
-    private Semaphore listaEspera = new Semaphore(12);
+    private Semaphore listaEspera = new Semaphore(6);
     
 
 
@@ -26,7 +26,7 @@ public class biblioteca {
     public void leer(int id){
         System.out.println("El lector " + id + " está leyendo.");
         try {
-            Thread.sleep(2000); // Simulate time taken to read
+            Thread.sleep((int) (Math.random() * 600)); // Simulate time taken to read
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
