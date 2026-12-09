@@ -1,0 +1,31 @@
+package biblioteca;
+
+public class Main {
+    public static void main(String[] args) {
+        
+        final int MAX_CLIENTES = 12;
+
+        lector[] lectores = new lector[MAX_CLIENTES ];
+        biblioteca biblioteca = new biblioteca();
+        for (int i = 0; i < MAX_CLIENTES; i++) {
+            lectores[i] = new lector(i, biblioteca);
+            lectores[i].start();
+            try {
+                Thread.sleep(80); // Wait for 1 second before starting the next reader
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            
+        }
+
+
+        for (int i = 0; i < MAX_CLIENTES; i++) {
+            try {
+                lectores[i].join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+
+    }
+}
