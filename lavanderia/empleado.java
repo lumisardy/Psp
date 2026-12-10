@@ -18,9 +18,10 @@ public class empleado extends Thread {
 
             for(int i = 0; i < nClientes; i++){
                 
-                lavanderia.generarCodigo();
-                Thread.sleep((int)(Math.random()*100));
+                
                 lavanderia.esperarSolicitud();
+                Thread.sleep((int)(Math.random()*100));
+                lavanderia.generarCodigo();
 
 
             }
