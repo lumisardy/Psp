@@ -7,38 +7,30 @@ public class biblioteca {
  
     private Semaphore listaEspera = new Semaphore(6);
     private Semaphore mutex = new Semaphore(1);
-    private Semaphore fichasPendientes = new Semaphore(0);
-    private Queue<Integer> fichas = new LinkedList<>();
+    private Semaphore huecosCarrito = new Semaphore(4);
+    private Semaphore librosPendientes = new Semaphore(0);
+    private Queue<Integer> carrito = new LinkedList<>();
 
 
 
 
-    public void archivarFicha(){
-
-        try{
-            fichasPendientes.acquire();
-            mutex.acquire();
-            int id = fichas.poll();
-            mutex.release();
-            System.out.println("El bibliotecario ha archivado la ficha del lector " + id);
-
-        }catch(Exception e){
-            e.printStackTrace();
-        }
-
-
+    public void dejarLibro(int id) throws InterruptedException {
+        huecosCarrito.acquire();
+        mutex.acquire();
+        carrito.add(id);
+        mutex.release();
+        System.out.println("Lector " + id + " deja su libro en el carrito.");
+        librosPendientes.release();
     }
 
-    public void agregarFicha(int id){
-        try{
-            mutex.acquire();
-            fichas.add(id);
-            System.out.println("El lector " + id + " ha entregado su ficha al bibliotecario.");
-            mutex.release();
-            fichasPendientes.release();
-        }catch(Exception e){
-            e.printStackTrace();
-        }
+    public void colocarLibro() throws InterruptedException {
+        librosPendientes.acquire();
+        mutex.acquire();
+        int id = carrito.remove();
+        mutex.release();
+        huecosCarrito.release();
+        Thread.sleep((int) (Math.random() * 100));
+        System.out.println("Bibliotecario coloca en la estantería el libro del lector " + id + ".");
     }
 
 
@@ -64,7 +56,7 @@ public class biblioteca {
         System.out.println("El lector " + id + " está leyendo.");
         try {
             Thread.sleep((int) (Math.random() * 600)); 
-            agregarFicha(id); // After reading, the reader gives their card to the librarian
+            dejarLibro(id); // After reading, the reader gives their book to the librarian
         } catch (InterruptedException e) {
             e.printStackTrace();
         }

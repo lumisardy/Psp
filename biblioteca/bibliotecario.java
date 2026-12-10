@@ -15,7 +15,7 @@ public class bibliotecario extends Thread {
         try{
 
             for (int i = 0; i < nLectores; i++) {
-                biblioteca.archivarFicha();
+                biblioteca.colocarLibro();
             }
 
 
