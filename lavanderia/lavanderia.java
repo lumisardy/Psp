@@ -6,10 +6,15 @@ public class lavanderia {
         private Semaphore secadoras;
         private Semaphore cesta;
 
+        private Semaphore solicitudCodigo;
+        private Semaphore codigoGenerado;
+
         public lavanderia() {
             lavadoras = new Semaphore(5);
             secadoras = new Semaphore(3);
             cesta = new Semaphore(1);
+            solicitudCodigo = new Semaphore(0);
+            codigoGenerado = new Semaphore(0);
         }
 
         public void llegar(){
@@ -37,6 +42,26 @@ public class lavanderia {
             lavadoras.release();
             System.out.println("Cliente ha liberado la lavadora.");
         }
+
+        public void solicitarCodigo(int idCliente) {
+            System.out.println("Cliente " + idCliente + " solicita código de activación.");
+            solicitudCodigo.release();
+        }
+
+        public void esperarSolicitud() throws InterruptedException {
+            codigoGenerado.acquire();
+            System.out.println("Empleado ha recibido la solicitud de código.");
+        }
+
+        public void generarCodigo() throws InterruptedException {
+            System.out.println("Empleado ha generado el código de activación.");
+            solicitudCodigo.acquire();
+        }
+        public void esperarCodigo() throws InterruptedException {
+            codigoGenerado.release();
+            System.out.println("Cliente ha recibido el código de activación.");
+        }
+
         public void buscarSecadora() throws InterruptedException {
             secadoras.acquire();
             System.out.println("Cliente ha conseguido una secadora.");
