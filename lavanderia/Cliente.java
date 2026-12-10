@@ -17,12 +17,14 @@ public class Cliente extends Thread {
             lavanderia.llegar();
             lavanderia.buscarLavadora();
             lavanderia.esperarLavadora();
-            lavanderia.quitarLavadora();
-
-            lavanderia.buscarCesta();
+            lavanderia.solicitarCodigo(id);
+            lavanderia.esperarCodigo();
+            lavanderia.buscarCesta();       // coge la cesta
+            lavanderia.quitarLavadora();    // libera la lavadora
             lavanderia.buscarSecadora();
-            lavanderia.esperarSecadora();
-            lavanderia.quitarSecadora();
+            lavanderia.dejarCesta();        // libera la cesta YA
+            
+            lavanderia.quitarSecadora();  
             lavanderia.dejarCesta();
             lavanderia.salir();
         } catch (InterruptedException e) {

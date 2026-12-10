@@ -49,16 +49,16 @@ public class lavanderia {
         }
 
         public void esperarSolicitud() throws InterruptedException {
-            codigoGenerado.acquire();
+            solicitudCodigo.acquire();
             System.out.println("Empleado ha recibido la solicitud de código.");
         }
 
         public void generarCodigo() throws InterruptedException {
             System.out.println("Empleado ha generado el código de activación.");
-            solicitudCodigo.acquire();
+            codigoGenerado.release();
         }
         public void esperarCodigo() throws InterruptedException {
-            codigoGenerado.release();
+            codigoGenerado.acquire();
             System.out.println("Cliente ha recibido el código de activación.");
         }
 
