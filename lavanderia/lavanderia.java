@@ -4,4 +4,57 @@ import java.util.concurrent.Semaphore;
 public class lavanderia {
         private Semaphore lavadoras;
         private Semaphore secadoras;
+        private Semaphore cesta;
+
+        public lavanderia() {
+            lavadoras = new Semaphore(5);
+            secadoras = new Semaphore(3);
+            cesta = new Semaphore(1);
+        }
+
+        public void llegar(){
+
+            System.out.println("Cliente ha llegado a la lavandería.");
+
+        }
+
+        public void buscarLavadora() throws InterruptedException {
+            lavadoras.acquire();
+            System.out.println("Cliente ha conseguido una lavadora.");
+        }
+        public void esperarLavadora() throws InterruptedException {
+            System.out.println("Cliente está usando la lavadora.");
+            Thread.sleep((int) (Math.random() * 300)); // Simula el tiempo de lavado
+            System.out.println("Cliente ha terminado de usar la lavadora.");
+           
+        }
+
+        public void buscarCesta() throws InterruptedException {
+            cesta.acquire();
+            System.out.println("Cliente ha conseguido la cesta.");
+        }
+        public void quitarLavadora() {
+            lavadoras.release();
+            System.out.println("Cliente ha liberado la lavadora.");
+        }
+        public void buscarSecadora() throws InterruptedException {
+            secadoras.acquire();
+            System.out.println("Cliente ha conseguido una secadora.");
+        }
+        public void dejarCesta() {
+            cesta.release();
+            System.out.println("Cliente ha liberado la cesta.");
+        }
+        public void esperarSecadora() throws InterruptedException {
+            System.out.println("Cliente está usando la secadora.");
+            Thread.sleep((int) (Math.random() * 300)); // Simula el tiempo de secado
+            System.out.println("Cliente ha terminado de usar la secadora.");
+        }
+        public void quitarSecadora() {
+            secadoras.release();
+            System.out.println("Cliente ha liberado la secadora.");
+        }
+        public void salir() {
+            System.out.println("Cliente ha salido de la lavandería.");
+        }
 }
